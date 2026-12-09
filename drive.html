@@ -12,7 +12,7 @@
    PICTURE: the 3D world itself, full screen, the red car always in frame
    COLOUR and TYPE: deep navy ground, one signal colour per project; Space Grotesk + Inter
    LAYOUT: full-bleed canvas, a slim top bar, project panel slides in from the right */
-:root{--navy:#0B1B3A;--ink:#10182B;--soft:#4A5670}
+:root{--navy:#0B1B3A;--ink:#10182B;--soft:#3A4560}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#0A1428;font:16px/1.55 Inter,system-ui,sans-serif;color:#fff}
 h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.05;margin:0}
@@ -77,34 +77,34 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.05;margin:0}
 <script>
 {
 const P=[
-{id:'tiger',c:'#FF6B6B',cd:'#C92A2A',img:'img/firewall.jpg',tag:'Vehicle ergonomics · Aug 2024 – present',t:'TigerRacing Formula SAE Electric',short:'TigerRacing',role:'Ergonomics and Composites Lead → Vice President → President, 43-member team',
+{id:'tiger',c:'#FF6B6B',cd:'#C92A2A',img:'firewall.jpg',tag:'Vehicle ergonomics · Aug 2024 – present',t:'TigerRacing Formula SAE Electric',short:'TigerRacing',role:'Ergonomics and Composites Lead → Vice President → President, 43-member team',
  n:[['54%','less cockpit vibration'],['12%','faster driver reaction'],['37%','less firewall build time']],
  b:['Built a G-force and vibration test rig, found where the cockpit shook the driver, changed the mounts, and retested.','Measured 6 drivers (66–75 in tall) on an adjustable ergo rig. Preferred seatback averaged 63.6°, leg board 22.7°.','Applied NASA crew-restraint guidance to our harness: lap belt on the pelvis, shoulder belts off the neck, anchors on the frame.','When the vacuum line was cut before a seatback layup, I 3D-printed a seal. It held, and the replacement tubing was never needed.'],
- f:[['img/seatback-cad.png','CAD: The Seatback'],['img/firewall.jpg','Silver Panel: The Firewall, Installed'],['img/aramid.jpg','Aramid Layup, Ready to Bag']]},
-{id:'hasp',c:'#8BD346',cd:'#3A7A0A',img:'img/hasp-iso.png',tag:'Near-space payload · Aug 2026 – present',t:'AstroTigers HASP Greenhouse Payload',short:'HASP payload',role:'Project Manager and Bioengineering Lead, 4-person team, NASA HASP 2027',
+ f:[['seatback-cad.png','CAD: The Seatback'],['firewall.jpg','Silver Panel: The Firewall, Installed'],['aramid.jpg','Aramid Layup, Ready to Bag']]},
+{id:'hasp',c:'#8BD346',cd:'#3A7A0A',img:'hasp-iso.png',tag:'Near-space payload · Aug 2026 – present',t:'AstroTigers HASP Greenhouse Payload',short:'HASP payload',role:'Project Manager and Bioengineering Lead, 4-person team, NASA HASP 2027',
  n:[['~36 km','float, 10+ hours'],['5–10 mbar','design pressure'],['−60/+40 °C','thermal range']],
  b:['Designed the aluminum 6061-T6 enclosure in CAD and sourced the full bill of materials; now building flight hardware.','Testing glass vs. polycarbonate greenhouse windows.','Teensy 4.1 logs temperature, humidity, pressure, gas, and 3-axis acceleration every 30 s, with a Kapton heater and an RS-232 health downlink.','Science test: fly a BME680 below its rated pressure and check it against our own thermistor.','Wrote a $10.7K LaSPACE grant proposal to fund the build (under review).'],
- f:[['img/hasp-iso.png','Greenhouse and enclosure'],['img/hasp-inside.png','Electronics inside'],['img/hasp-base.png','Electronics base']]},
-{id:'lspace',c:'#3BC9DB',cd:'#0B7285',img:'img/rover.jpg',tag:'Mission design · May – Aug 2026',t:'L’SPACE Team Aquarius',short:'Lunar rover',role:'Bioastronautics Lead, human factors and environment, NASA L’SPACE',
+ f:[['hasp-iso.png','Greenhouse and enclosure'],['hasp-inside.png','Electronics inside'],['hasp-base.png','Electronics base']]},
+{id:'lspace',c:'#3BC9DB',cd:'#0B7285',img:'rover.jpg',tag:'Mission design · May – Aug 2026',t:'L’SPACE Team Aquarius',short:'Lunar rover',role:'Bioastronautics Lead, human factors and environment, NASA L’SPACE',
  n:[['16.5 kg','science payload'],['42 W','payload power'],['4','SRR sections I wrote']],
  b:['Owned human factors and lunar environment requirements for a rover that maps radiation, regolith, and terrain hazards for future Artemis crews at Crater 43, Nobile Region.','Co-designed the rover in CAD with teammates.','Used JMARS surface data for landing site work.','Wrote the Payload, Requirements, Interface Control, and Risk sections of the System Requirements Review.'],
- f:[['img/rover.jpg','Aquarius rover CAD']]},
-{id:'pipe',c:'#4DABF7',cd:'#1C6FD6',img:'img/pipeline-poster.png',tag:'Sensing system · 2023 · AIAA award',t:'Underground Pipeline Blockage Sensor',short:'Pipeline sensor',role:'Independent project: system design and Python simulation',
+ f:[['rover.jpg','Aquarius rover CAD']]},
+{id:'pipe',c:'#4DABF7',cd:'#1C6FD6',img:'pipeline-poster.png',tag:'Sensing system · 2023 · AIAA award',t:'Underground Pipeline Blockage Sensor',short:'Pipeline sensor',role:'Independent project: system design and Python simulation',
  n:[['35–80 PSI','safe band'],['3','sensor types']],
  b:['Designed a detector using flow, pressure, and temperature sensors that sends GSM alerts to the water board when flow stops.','Wrote a Python simulation that turns 10-bit readings (0–1023) into pipe pressure and flags anything outside 35–80 PSI.','Compared CPVC and PVC: PVC’s lower heat tolerance makes it likelier to deform and burst.'],
- f:[['img/pipeline-poster.png','Project poster']]},
-{id:'glass',c:'#FFA94D',cd:'#B45309',img:'img/conveyor.jpg',tag:'Process engineering · May – Aug 2026',t:'Glass Half Full: Glass Recovery Redesign',short:'Glass recovery',role:'Process Engineer Intern, recycling facility, New Orleans',
+ f:[['pipeline-poster.png','Project poster']]},
+{id:'glass',c:'#FFA94D',cd:'#B45309',img:'conveyor.jpg',tag:'Process engineering · May – Aug 2026',t:'Glass Half Full: Glass Recovery Redesign',short:'Glass recovery',role:'Process Engineer Intern, recycling facility, New Orleans',
  n:[['88–92%','more yield from rejected glass'],['~$170K','added profit a year'],['<20 days','payback']],
  b:['Found that labels were keeping glass out of recovery; proposed a hot-water cullet washer and dryer to strip them before optical sorting.','Built an ROI model comparing two washers (QX-4T vs. QX-8T) on capital and operating cost.','Diagnosed and fixed an optical sorter error on the glass-to-sand line.'],
- f:[['img/conveyor.jpg','The processing line']],note:'Figures are projections from my ROI model, not measured results.'},
-{id:'bio',c:'#F06595',cd:'#C2255C',img:'img/presenting.jpg',tag:'Human performance · Jul 2024 – present',t:'Achilles Injury Biomechanics',short:'Biomechanics',role:'Undergraduate Research Assistant, Human Movement and Dynamics Lab, LSU',
+ f:[['conveyor.jpg','The processing line']],note:'Figures are projections from my ROI model, not measured results.'},
+{id:'bio',c:'#F06595',cd:'#C2255C',img:'presenting.jpg',tag:'Human performance · Jul 2024 – present',t:'Achilles Injury Biomechanics',short:'Biomechanics',role:'Undergraduate Research Assistant, Human Movement and Dynamics Lab, LSU',
  n:[['~3,060 N','peak landing, injured'],['~2,070 N','uninjured average'],['0.57 vs 0.55','RSI']],
  b:['Tested 2 injured and 7 uninjured LSU gymnasts on Hawkin force plates and 1080 Motion, 12 trials each.','Helped build and run the standardized testing procedures.','Injured athletes pushed off with less force, landed harder, and rebounded fast without landing control.'],
- f:[['img/presenting.jpg','Presenting at LSU'],['img/poster.jpg','Force results and landing metrics']]},
-{id:'play',c:'#51CF66',cd:'#237032',img:'img/playground.png',tag:'Design for safety · BE 1252',t:'“The Swamp Stop” Playground',short:'Playground',role:'Team design project, 4 students, ages 2–5',
+ f:[['presenting.jpg','Presenting at LSU'],['poster.jpg','Force results and landing metrics']]},
+{id:'play',c:'#51CF66',cd:'#237032',img:'playground.png',tag:'Design for safety · BE 1252',t:'“The Swamp Stop” Playground',short:'Playground',role:'Team design project, 4 students, ages 2–5',
  n:[['972 ft²','main structure'],['20–30','children at once'],['7% under','$50K budget']],
  b:['Designed to ASTM, CPSC, and ADA guidelines: railing height, spacing, handrail diameter, and use zones.','Engineered wood fiber surfacing; railed platforms capped at 4 ft; wheelchair paths onto the main structure.','The full design came to $112K, so we phased it: Phase 1 lands at about $46.3K.'],
- f:[['img/playground.png','Main structure'],['img/playground-plan.png','Site plan with use zones (ft)']]},
+ f:[['playground.png','Main structure'],['playground-plan.png','Site plan with use zones (ft)']]},
 {id:'share',c:'#D08C60',cd:'#A0522D',img:null,tag:'Sensor development · Aug 2026 – present',t:'Low-Cost Environmental Sensor',short:'SHaRE sensor',role:'Undergraduate Research Assistant, Soil Hydrology and Remote Sensing Lab, LSU',
  n:[['24','stations in LaCADIAN'],['$100s','per commercial sensor']],
  b:['Selected components, built the parts list, and wired the prototypes.','Testing them side by side with the lab’s commercial sensors to check accuracy.','Ran wet chemistry soil tests for the lab.'],f:[]}
