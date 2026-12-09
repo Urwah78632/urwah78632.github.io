@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urwah Abbas · Engineering</title>
+<meta name="claude:search" content="A personal engineering portfolio website for an LSU biological engineering student focused on human factors and spaceflight hardware. Visitors scroll through eight projects, from a Formula SAE cockpit and a high-altitude balloon payload to a lunar rover concept, each with results, photos and CAD. Deep navy bands with a different signal color per project, bold geometric headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, hands-on, a builder who cares about the person in the seat
+   IDEA: a mission dossier, each project a color-coded flight card
+   PICTURE: real photos and CAD from the work, big, in a hero collage and per project
+   COLOUR and TYPE: navy ground, one signal color per project; Space Grotesk + Inter
+   LAYOUT: full-width bands, sticky nav, project sections alternate photo side */
+:root{color-scheme:light dark;--bg:light-dark(#F5F7FB,#0A1428);--card:light-dark(#FFFFFF,#12203D);--ink:light-dark(#10182B,#E8EEF8);--soft:light-dark(#4A5670,#A9B8D3);--line:light-dark(#D7DEEA,#24365C);--navy:#0B1B3A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}img{display:block;max-width:100%}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:1px solid #24406E}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.nav b{font-family:'Space Grotesk';font-size:19px;margin-right:auto}
+.nav a{text-decoration:none;color:#C9D4EA;font-size:15px;padding:10px 2px}.nav a:hover{color:#fff}
+</style>
+<nav class="nav" aria-label="Main"><div class="wrap"><b>Urwah Abbas</b><a href="index.html">Home</a><a href="#work">Work</a><a href="timeline.html">Timeline</a><a href="#skills">Skills</a><a href="contact.html">Contact</a><a href="drive.html">Drive mode</a></div></nav>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding-top:clamp(40px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,7vw,84px);letter-spacing:-.02em}
+.stripe{display:flex;gap:6px;margin:22px 0}.stripe i{width:34px;height:6px;border-radius:3px}
+.hero p{font-size:clamp(18px,2vw,21px);color:#DCE4F2;max-width:30ch;margin:0 0 12px}
+.hero small{display:block;color:#A9B8D3;font-size:15px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.p{background:#3BC9DB;color:#06222B}.btn.s{border:1.5px solid #3BC9DB;color:#7FE3F5}
+.collage{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:170px 170px 150px;gap:10px}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.collage .a{grid-column:1/4;grid-row:1/3}.collage .b{grid-column:4/7;grid-row:1/2;object-fit:contain;background:#fff}.collage .c{grid-column:4/7;grid-row:2/4;object-fit:contain;background:#fff}.collage .d{grid-column:1/4;grid-row:3/4;object-position:center 30%}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(32px,4vw,56px);border-top:1px solid #24406E;padding-top:22px}
+.stats b{display:block;font-family:'Space Grotesk';font-size:clamp(28px,3.4vw,40px);line-height:1}.stats span{color:#A9B8D3;font-size:14px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.collage{grid-template-rows:120px 120px 110px}}
+</style>
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Urwah Abbas</h1>
+      <div class="stripe" aria-hidden="true"><i style="background:#FF6B6B"></i><i style="background:#8BD346"></i><i style="background:#3BC9DB"></i><i style="background:#F06595"></i><i style="background:#FFA94D"></i></div>
+      <p>Human factors, testing, and hardware for the people inside the vehicle.</p>
+      <small>B.S. Agricultural and Biological Engineering, Honors College · Louisiana State University · May 2028</small>
+      <div class="cta"><a class="btn p" href="#work">See the work</a><a class="btn s" href="https://www.linkedin.com/in/urwah-abbas/">LinkedIn</a></div>
+    </div>
+    <div class="collage">
+      <img class="a" src="img/firewall.jpg" alt="Aluminum firewall installed behind the driver harness in the TigerRacing car">
+      <img class="b" src="img/hasp-iso.png" alt="CAD of the greenhouse payload for the HASP balloon">
+      <img class="c" src="img/rover.jpg" alt="CAD of the Aquarius lunar rover">
+      <img class="d" src="img/presenting.jpg" alt="Urwah presenting a biomechanics research poster">
+    </div>
+  </div>
+  <div class="wrap stats">
+    <div><b style="color:#FF8787">54%</b><span>less cockpit vibration</span></div>
+    <div><b style="color:#A9E34B">~36 km</b><span>payload flight altitude</span></div>
+    <div><b style="color:#66D9E8">43</b><span>engineers led as president</span></div>
+    <div><b style="color:#FFC078">8</b><span>projects below</span></div>
+  </div>
+</header>
+
+<style>
+.work h2.sec{font-size:clamp(32px,4.5vw,48px);margin-bottom:8px}.lead{color:var(--soft);max-width:60ch;margin:0 0 clamp(24px,3vw,40px)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3.5vw,48px);padding:clamp(28px,3.5vw,44px);background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:28px;border-top:8px solid var(--c)}
+.proj:nth-of-type(even) .pics{order:-1}
+.tag{font-size:14px;font-weight:600;color:var(--c)}
+.proj h3{font-size:clamp(26px,3vw,36px);margin:6px 0 6px}.role{color:var(--soft);margin:0 0 18px;font-size:15px}
+.nums{display:flex;flex-wrap:wrap;gap:12px 26px;margin:0 0 18px}.nums b{display:block;font-family:'Space Grotesk';font-size:clamp(26px,3vw,34px);color:var(--c);line-height:1.05}.nums span{font-size:13.5px;color:var(--soft)}
+.proj ul{margin:0;padding-left:20px}.proj li{margin-bottom:8px}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.pics figure{margin:0}.pics img{width:100%;height:220px;object-fit:cover;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.pics .wide{grid-column:1/-1}.pics .wide img{height:auto;max-height:340px;object-fit:contain}.pics .fit img{object-fit:contain}
+figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+@media(max-width:820px){.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .pics{order:0}}
+</style>
+<main id="work" class="band work"><div class="wrap">
+  <h2 class="sec">Work</h2>
+  <p class="lead">Eight projects across vehicles, near space, the Moon, sensing, and the human body. Each one lists what I personally did.</p>
+
+  <article class="proj" style="--c:light-dark(#C92A2A,#FF8787)">
+    <div>
+      <div class="tag">Vehicle ergonomics · Aug 2024 – present</div>
+      <h3>TigerRacing Formula SAE Electric</h3>
+      <p class="role">Ergonomics and Composites Lead → Vice President → President, 43-member team</p>
+      <div class="nums"><div><b>54%</b><span>less cockpit vibration</span></div><div><b>12%</b><span>faster driver reaction</span></div><div><b>37%</b><span>less firewall build time</span></div></div>
+      <ul>
+        <li>Built a G-force and vibration test rig, found where the cockpit shook the driver, changed the mounts, and retested.</li>
+        <li>Measured 6 drivers (66–75 in tall) on an adjustable ergo rig. Preferred seatback averaged 63.6°, leg board 22.7°.</li>
+        <li>Applied NASA crew-restraint guidance to our harness: lap belt on the pelvis, shoulder belts off the neck, anchors on the frame.</li>
+        <li>When the vacuum line was cut before a seatback layup, I 3D-printed a seal. It held, and the replacement tubing was never needed.</li>
+      </ul>
+    </div>
+    <div class="pics">
+      <figure class="fit"><img src="img/seatback-cad.png" alt="CAD model of the seatback"><figcaption>CAD: The Seatback</figcaption></figure>
+      <figure><img src="img/firewall.jpg" alt="Silver aluminum firewall installed in the car" style="object-position:center 55%"><figcaption>Silver Panel: The Firewall, Installed</figcaption></figure>
+      <figure class="wide"><img src="img/aramid.jpg" alt="Aramid fiber layup ready for vacuum bagging" style="height:240px;object-fit:cover"><figcaption>Aramid Layup, Ready to Bag</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="proj" style="--c:light-dark(#3A7A0A,#A9E34B)">
+    <div>
+      <div class="tag">Near-space payload · Aug 2026 – present</div>
+      <h3>AstroTigers HASP Greenhouse Payload</h3>
+      <p class="role">Project Manager and Bioengineering Lead, 4-person team, NASA High Altitude Student Platform 2027</p>
+      <div class="nums"><div><b>~36 km</b><span>float, 10+ hours</span></div><div><b>5–10 mbar</b><span>design pressure</span></div><div><b>−60/+40 °C</b><span>thermal range</span></div></div>
+      <ul>
+        <li>Designed the aluminum 6061-T6 enclosure in CAD and sourced the full bill of materials; now building flight hardware.</li>
+        <li>Testing glass vs. polycarbonate greenhouse windows.</li>
+        <li>Teensy 4.1 logs temperature, humidity, pressure, gas, and 3-axis acceleration every 30 s, with a Kapton heater, insulation, and an RS-232 health downlink.</li>
+        <li>Science test: fly a BME680 below its rated pressure and check it against our own thermistor to see where it stops being reliable.</li>
+        <li>Wrote a $10.7K LaSPACE grant proposal to fund the build (under review).</li>
+      </ul>
+    </div>
+    <div class="pics">
+      <figure class="wide"><img src="img/hasp-iso.png" alt="Greenhouse and enclosure CAD"><figcaption>Greenhouse and enclosure</figcaption></figure>
+      <figure class="fit"><img src="img/hasp-inside.png" alt="Electronics inside the greenhouse CAD"><figcaption>Electronics inside</figcaption></figure>
+      <figure class="fit"><img src="img/hasp-base.png" alt="Electronics base CAD"><figcaption>Electronics base</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="proj" style="--c:light-dark(#0B7285,#66D9E8)">
+    <div>
+      <div class="tag">Mission design · May – Aug 2026</div>
+      <h3>L’SPACE Team Aquarius</h3>
+      <p class="role">Bioastronautics Lead, human factors and environment, NASA L’SPACE Mission Concept Academy</p>
+      <div class="nums"><div><b>16.5 kg</b><span>science payload</span></div><div><b>42 W</b><span>payload power</span></div><div><b>4</b><span>SRR sections I wrote</span></div></div>
+      <ul>
+        <li>Owned human factors and lunar environment requirements for a rover that maps radiation, regolith, and terrain hazards for future Artemis crews at Crater 43, Nobile Region.</li>
+        <li>Co-designed the rover in CAD with teammates.</li>
+        <li>Used JMARS surface data for landing site work.</li>
+        <li>Wrote the Payload, Requirements, Interface Control, and Risk sections of the System Requirements Review.</li>
+      </ul>
+    </div>
+    <div class="pics">
+      <figure class="wide"><img src="img/rover.jpg" alt="Aquarius rover CAD with mobility, chassis and GNC hardware labeled"><figcaption>Aquarius rover CAD: 6-wheel passive suspension, aluminum chassis</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="proj" style="--c:light-dark(#1C6FD6,#74C0FC)">
+    <div>
+      <div class="tag">Sensing system · 2023 · AIAA award</div>
+      <h3>Underground Pipeline Blockage Sensor</h3>
+      <p class="role">Independent project: system design and Python simulation</p>
+      <div class="nums"><div><b>35–80 PSI</b><span>safe band</span></div><div><b>3</b><span>sensor types</span></div></div>
+      <ul>
+        <li>Designed a detector that uses flow, pressure, and temperature sensors and sends GSM alerts to the water board when flow stops.</li>
+        <li>Wrote a Python simulation that turns 10-bit readings (0–1023) into pipe pressure and flags anything outside 35–80 PSI.</li>
+        <li>Compared CPVC and PVC pipe: PVC’s lower heat tolerance makes it likelier to deform and burst.</li>
+      </ul>
+    </div>
+    <div class="pics">
+      <figure class="wide"><img src="img/pipeline-poster.png" alt="Project poster: Steering Clear of Underground Pipeline Blockages"><figcaption>Project poster</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="proj" style="--c:light-dark(#B45309,#FFC078)">
+    <div>
+      <div class="tag">Process engineering · May – Aug 2026</div>
+      <h3>Glass Half Full: Glass Recovery Redesign</h3>
+      <p class="role">Process Engineer Intern, recycling facility, New Orleans</p>
+      <div class="nums"><div><b>88–92%</b><span>more yield from rejected glass</span></div><div><b>~$170K</b><span>added profit a year</span></div><div><b>&lt;20 days</b><span>payback</span></div></div>
+      <ul>
+        <li>Found that labels were keeping glass out of recovery; proposed a hot-water cullet washer and dryer to strip them before optical sorting.</li>
+        <li>Built an ROI model comparing two washers (QX-4T vs. QX-8T) on capital and operating cost.</li>
+        <li>Diagnosed and fixed an optical sorter error on the glass-to-sand line.</li>
+      </ul>
+      <p class="note">Figures are projections from my ROI model, not measured results.</p>
+    </div>
+    <div class="pics">
+      <figure class="wide"><img src="img/conveyor.jpg" alt="Conveyor line inside the recycling facility" style="height:340px;object-fit:cover;object-position:center 60%"><figcaption>The processing line</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="proj" style="--c:light-dark(#C2255C,#F783AC)">
+    <div>
+      <div class="tag">Human performance · Jul 2024 – present</div>
+      <h3>Achilles Injury Biomechanics</h3>
+      <p class="role">Undergraduate Research Assistant, Human Movement and Dynamics Lab, LSU</p>
+      <div class="nums"><div><b>~3,060 N</b><span>peak landing, injured athlete</span></div><div><b>~2,070 N</b><span>uninjured average</span></div><div><b>0.57 vs 0.55</b><span>RSI, injured vs not</span></div></div>
+      <ul>
+        <li>Tested 2 injured and 7 uninjured LSU gymnasts on Hawkin force plates and 1080 Motion with single-leg countermovement jumps, 12 trials each.</li>
+        <li>Helped build and run the standardized testing procedures.</li>
+        <li>Found injured athletes push off with less force and land harder, and rebound fast without landing control.</li>
+      </ul>
+    </div>
+    <div class="pics">
+      <figure><img src="img/presenting.jpg" alt="Urwah presenting the research poster"><figcaption>Presenting at LSU</figcaption></figure>
+      <figure class="fit"><img src="img/poster.jpg" alt="Research poster with force results"><figcaption>Force results and landing metrics</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="proj" style="--c:light-dark(#237032,#8CE99A)">
+    <div>
+      <div class="tag">Design for safety · BE 1252</div>
+      <h3>“The Swamp Stop” Playground</h3>
+      <p class="role">Team design project, 4 students, inclusive playground for ages 2–5</p>
+      <div class="nums"><div><b>972 ft²</b><span>main structure</span></div><div><b>20–30</b><span>children at once</span></div><div><b>7% under</b><span>$50K Phase 1 budget</span></div></div>
+      <ul>
+        <li>Designed to ASTM, CPSC, and ADA guidelines: railing height, spacing, and handrail diameter; use zones that don’t overlap.</li>
+        <li>Engineered wood fiber surfacing and railed platforms capped at 4 ft; wheelchair paths onto the main structure.</li>
+        <li>The full design came to $112K, so we phased it: Phase 1 lands at about $46.3K.</li>
+      </ul>
+    </div>
+    <div class="pics">
+      <figure class="fit"><img src="img/playground.png" alt="Rendering of the playground structure"><figcaption>Main structure</figcaption></figure>
+      <figure class="fit"><img src="img/playground-plan.png" alt="Hand-drawn site plan with dimensions"><figcaption>Site plan with use zones (ft)</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="proj" style="--c:light-dark(#A0522D,#E8B48F)">
+    <div>
+      <div class="tag">Sensor development · Aug 2026 – present</div>
+      <h3>Low-Cost Environmental Sensor</h3>
+      <p class="role">Undergraduate Research Assistant, Soil Hydrology and Remote Sensing Lab, LSU</p>
+      <div class="nums"><div><b>24</b><span>stations in LaCADIAN</span></div><div><b>$100s</b><span>per commercial sensor</span></div></div>
+      <ul>
+        <li>Selected components, built the parts list, and wired the prototypes.</li>
+        <li>Testing them side by side with the lab’s commercial sensors to check accuracy.</li>
+        <li>Ran wet chemistry soil tests for the lab.</li>
+      </ul>
+    </div>
+    <div class="pics">
+      <figure class="wide"><svg viewBox="0 0 560 250" role="img" aria-label="Drawing: commercial sensor and my prototype buried side by side at the same depth, each wired to a logger" style="width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px">
+        <rect x="0" y="130" width="560" height="120" style="fill:light-dark(#EFE6D3,#2B2418)"/><line x1="0" y1="130" x2="560" y2="130" stroke="currentColor" stroke-width="2"/>
+        <rect x="117" y="30" width="6" height="110" fill="currentColor"/><rect x="96" y="14" width="48" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="126" y="76" width="40" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M146 110 C146 150 210 130 210 160 L210 190" stroke="currentColor" stroke-width="2" fill="none"/><rect x="186" y="186" width="50" height="18" rx="3" fill="currentColor"/>
+        <path d="M236 191 h34 M236 196 h34 M236 201 h34" stroke="currentColor" stroke-width="2"/>
+        <rect x="420" y="76" width="38" height="34" rx="3" fill="none" stroke="#A0522D" stroke-width="2.5"/><rect x="436" y="110" width="6" height="30" fill="#A0522D"/>
+        <path d="M430 110 C430 150 350 130 350 160 L350 190" stroke="#A0522D" stroke-width="2.5" fill="none"/><rect x="326" y="186" width="48" height="18" rx="3" fill="none" stroke="#A0522D" stroke-width="2.5"/>
+        <path d="M374 191 h30 M374 196 h30 M374 201 h30" stroke="#A0522D" stroke-width="2.5"/>
+        <text x="152" y="28" font-size="13" fill="currentColor">Weather station</text><text x="178" y="230" font-size="13" fill="currentColor">Commercial sensor</text>
+        <text x="320" y="230" font-size="13" fill="#A0522D" font-weight="600">My prototype</text><text x="464" y="98" font-size="13" fill="#A0522D">Logger</text>
+        <text x="280" y="166" font-size="12" text-anchor="middle" fill="currentColor" opacity=".7">same depth, same soil</text>
+      </svg><figcaption>Side-by-side field test, concept drawing</figcaption></figure>
+    </div>
+  </article>
+</div></main>
+
+<style>
+.skills{background:var(--card);border-block:1px solid var(--line)}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:22px}
+.sk div{border-left:4px solid var(--c);padding:4px 0 4px 16px}.sk h3{font-size:19px;margin-bottom:6px}.sk p{margin:0;color:var(--soft)}
+.skills h2{font-size:clamp(32px,4.5vw,48px)}
+</style>
+<section id="skills" class="band skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="sk">
+    <div style="--c:#3BC9DB"><h3>CAD and analysis</h3><p>SolidWorks, Siemens NX, Fusion 360, SimScale, JMARS</p></div>
+    <div style="--c:#8BD346"><h3>Programming and electronics</h3><p>Python, MATLAB, Simulink, Arduino, Teensy, Eagle PCB, sensor integration</p></div>
+    <div style="--c:#FF6B6B"><h3>Manufacturing and testing</h3><p>Composite layup, vacuum bagging, 3D printing, vibration testing, force plates, test SOPs</p></div>
+    <div style="--c:#F06595"><h3>Human factors</h3><p>Driver ergonomics, NIOSH Lift Equation, Liberty Mutual MMH, 3DSSPP, Process Simulate Human, biomechanics</p></div>
+    <div style="--c:#FFA94D"><h3>Systems engineering</h3><p>Requirements, interface control, risk analysis, BOMs and procurement, ROI analysis</p></div>
+  </div>
+</div></section>
+
+<style>
+.foot{background:var(--navy);color:#fff}.foot h2{font-size:clamp(32px,5vw,56px);margin-bottom:12px}
+.foot p{color:#C9D4EA;max-width:52ch}.cl{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:20px;font-size:17px}.cl a{color:#7FE3F5}
+.foot small{display:block;margin-top:40px;color:#7B8CAD;font-size:13px}
+</style>
+<footer id="contact" class="band foot"><div class="wrap">
+  <h2>Contact</h2>
+  <p>Looking for summer 2027 internships in human factors, test, and crew systems.</p>
+  <div class="cl">
+    <a href="mailto:uabbas3@lsu.edu">uabbas3@lsu.edu</a>
+    <a href="https://www.linkedin.com/in/urwah-abbas/">linkedin.com/in/urwah-abbas</a>
+    <span>(504) 669-4525</span>
+    <span>Kenner, LA</span>
+  </div>
+  <small>Urwah Abbas · Engineering portfolio</small>
+</div></footer>
+
+</body>
+</html>

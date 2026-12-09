@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urwah Abbas · Drive</title>
+<meta name="claude:search" content="An interactive 3D portfolio where you drive a small red Formula SAE race car around a night-blue world. Eight glowing colored pads hold billboards for engineering projects; driving onto one opens a panel with results, photos and CAD. Works with keyboard or touch, with a classic scrolling version one click away. Similar in spirit to a driving-game portfolio.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful but serious about the work: a test track for a builder
+   IDEA: an FSAE skidpad at night; each project is a lit pit box you pull into
+   PICTURE: the 3D world itself, full screen, the red car always in frame
+   COLOUR and TYPE: deep navy ground, one signal colour per project; Space Grotesk + Inter
+   LAYOUT: full-bleed canvas, a slim top bar, project panel slides in from the right */
+:root{--navy:#0B1B3A;--ink:#10182B;--soft:#4A5670}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#0A1428;font:16px/1.55 Inter,system-ui,sans-serif;color:#fff}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;background:linear-gradient(#0B1B3Aee,#0B1B3A00);z-index:3}
+.top b{font-family:'Space Grotesk';font-size:20px;margin-right:auto}
+.top a,.top button{color:#DCE4F2;font:500 14px Inter;text-decoration:none;background:#12203Dcc;border:1px solid #24406E;border-radius:999px;padding:0 14px;min-height:40px;display:inline-flex;align-items:center;cursor:pointer}
+.top a:hover,.top button:hover{color:#fff;border-color:#7FE3F5}
+.chips{position:fixed;left:0;right:0;bottom:12px;display:flex;gap:8px;overflow-x:auto;padding:0 16px 4px;z-index:3;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;border-radius:999px;border:1.5px solid var(--c);background:#0B1B3Acc;color:#fff;font:500 13.5px Inter;padding:0 14px;cursor:pointer}
+.chips button:focus-visible,.top a:focus-visible,.top button:focus-visible{outline:2px solid #7FE3F5;outline-offset:2px}
+.hint{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:#0B1B3Add;border:1px solid #24406E;border-radius:12px;padding:10px 16px;font-size:14px;color:#DCE4F2;z-index:3;text-align:center;max-width:92vw;transition:opacity .6s}
+.hint.gone{opacity:0;pointer-events:none}
+.intro{position:fixed;left:clamp(16px,4vw,48px);top:96px;z-index:2;pointer-events:none;max-width:440px}
+.intro h1{font-size:clamp(40px,6vw,72px);letter-spacing:-.02em;text-shadow:0 2px 20px #0A1428}
+.intro p{color:#C9D4EA;font-size:clamp(16px,1.8vw,19px);margin:12px 0 0;text-shadow:0 1px 10px #0A1428}
+.stripe{display:flex;gap:6px;margin-top:16px}.stripe i{width:30px;height:5px;border-radius:3px}
+.pad{position:fixed;right:14px;bottom:64px;display:none;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:8px;z-index:3}
+.pad button{border-radius:14px;border:1.5px solid #24406E;background:#12203Dcc;color:#fff;font:600 20px Inter;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad .up{grid-column:2}.pad .dn{grid-column:2;grid-row:2}.pad .lf{grid-column:1;grid-row:2}.pad .rt{grid-column:3;grid-row:2}
+@media (pointer:coarse){.pad{display:grid}.intro{top:84px}}
+.fallback{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:24px;z-index:6;background:#0A1428}
+.fallback a{color:#7FE3F5}
+</style>
+<canvas id="c" aria-label="3D world: drive the race car to project pads" role="img"></canvas>
+<div class="top"><b>Urwah Abbas</b><button id="reset" type="button">Reset car</button><a href="index.html">Home</a><a href="classic.html">Classic site</a><a href="timeline.html">Timeline</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/urwah-abbas/">LinkedIn</a></div>
+<div class="intro" id="intro">
+  <h1>Urwah Abbas</h1>
+  <div class="stripe" aria-hidden="true"><i style="background:#FF6B6B"></i><i style="background:#8BD346"></i><i style="background:#3BC9DB"></i><i style="background:#F06595"></i><i style="background:#FFA94D"></i></div>
+  <p>Human factors, testing, and hardware for the people inside the vehicle. Drive to a pad to open a project.</p>
+</div>
+<div class="hint" id="hint">Drive with <b>W A S D</b> or the <b>arrow keys</b>. On a phone, use the pad. Or tap a project below.</div>
+<div class="pad" id="pad" aria-label="Driving controls"><button class="up" data-k="up" aria-label="Accelerate">▲</button><button class="lf" data-k="left" aria-label="Steer left">◀</button><button class="dn" data-k="down" aria-label="Brake or reverse">▼</button><button class="rt" data-k="right" aria-label="Steer right">▶</button></div>
+<nav class="chips" id="chips" aria-label="Jump to a project"></nav>
+<div class="fallback" id="fallback"><div><h2>3D needs WebGL</h2><p>Your browser couldn’t start the 3D world. <a href="classic.html">Open the classic portfolio</a>.</p></div></div>
+
+<style>
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:#F5F7FB;color:var(--ink);z-index:5;transform:translateX(105%);transition:transform .35s ease;overflow-y:auto;border-top:8px solid var(--c,#3BC9DB);box-shadow:-20px 0 60px #0006}
+.panel.open{transform:none}
+.panel .in{padding:28px 28px 40px}
+.panel .x{position:sticky;top:0;float:right;min-height:44px;min-width:44px;border-radius:999px;border:1px solid #D7DEEA;background:#fff;font:600 18px Inter;cursor:pointer;color:var(--ink)}
+.panel .tag{font-size:14px;font-weight:600;color:var(--cd)}
+.panel h2{font-size:clamp(26px,4vw,34px);margin:6px 0}
+.panel .role{color:var(--soft);font-size:15px;margin:0 0 16px}
+.panel .nums{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:16px}
+.panel .nums b{display:block;font-family:'Space Grotesk';font-size:28px;color:var(--cd);line-height:1.05}.panel .nums span{font-size:13px;color:var(--soft)}
+.panel ul{padding-left:20px;margin:0 0 18px}.panel li{margin-bottom:8px}
+.panel figure{margin:0 0 14px}.panel img{width:100%;border-radius:10px;border:1px solid #D7DEEA;background:#fff;max-height:340px;object-fit:contain}
+.panel figcaption{font-size:13px;color:var(--soft);margin-top:4px}
+.panel .note{font-size:13px;color:var(--soft)}
+@media(max-width:600px){.panel{top:auto;height:78vh;width:100%;transform:translateY(105%);border-radius:18px 18px 0 0}.panel.open{transform:none}}
+</style>
+<aside class="panel" id="panel" aria-live="polite" aria-label="Project details"><div class="in" id="pin"></div></aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const P=[
+{id:'tiger',c:'#FF6B6B',cd:'#C92A2A',img:'img/firewall.jpg',tag:'Vehicle ergonomics · Aug 2024 – present',t:'TigerRacing Formula SAE Electric',short:'TigerRacing',role:'Ergonomics and Composites Lead → Vice President → President, 43-member team',
+ n:[['54%','less cockpit vibration'],['12%','faster driver reaction'],['37%','less firewall build time']],
+ b:['Built a G-force and vibration test rig, found where the cockpit shook the driver, changed the mounts, and retested.','Measured 6 drivers (66–75 in tall) on an adjustable ergo rig. Preferred seatback averaged 63.6°, leg board 22.7°.','Applied NASA crew-restraint guidance to our harness: lap belt on the pelvis, shoulder belts off the neck, anchors on the frame.','When the vacuum line was cut before a seatback layup, I 3D-printed a seal. It held, and the replacement tubing was never needed.'],
+ f:[['img/seatback-cad.png','CAD: The Seatback'],['img/firewall.jpg','Silver Panel: The Firewall, Installed'],['img/aramid.jpg','Aramid Layup, Ready to Bag']]},
+{id:'hasp',c:'#8BD346',cd:'#3A7A0A',img:'img/hasp-iso.png',tag:'Near-space payload · Aug 2026 – present',t:'AstroTigers HASP Greenhouse Payload',short:'HASP payload',role:'Project Manager and Bioengineering Lead, 4-person team, NASA HASP 2027',
+ n:[['~36 km','float, 10+ hours'],['5–10 mbar','design pressure'],['−60/+40 °C','thermal range']],
+ b:['Designed the aluminum 6061-T6 enclosure in CAD and sourced the full bill of materials; now building flight hardware.','Testing glass vs. polycarbonate greenhouse windows.','Teensy 4.1 logs temperature, humidity, pressure, gas, and 3-axis acceleration every 30 s, with a Kapton heater and an RS-232 health downlink.','Science test: fly a BME680 below its rated pressure and check it against our own thermistor.','Wrote a $10.7K LaSPACE grant proposal to fund the build (under review).'],
+ f:[['img/hasp-iso.png','Greenhouse and enclosure'],['img/hasp-inside.png','Electronics inside'],['img/hasp-base.png','Electronics base']]},
+{id:'lspace',c:'#3BC9DB',cd:'#0B7285',img:'img/rover.jpg',tag:'Mission design · May – Aug 2026',t:'L’SPACE Team Aquarius',short:'Lunar rover',role:'Bioastronautics Lead, human factors and environment, NASA L’SPACE',
+ n:[['16.5 kg','science payload'],['42 W','payload power'],['4','SRR sections I wrote']],
+ b:['Owned human factors and lunar environment requirements for a rover that maps radiation, regolith, and terrain hazards for future Artemis crews at Crater 43, Nobile Region.','Co-designed the rover in CAD with teammates.','Used JMARS surface data for landing site work.','Wrote the Payload, Requirements, Interface Control, and Risk sections of the System Requirements Review.'],
+ f:[['img/rover.jpg','Aquarius rover CAD']]},
+{id:'pipe',c:'#4DABF7',cd:'#1C6FD6',img:'img/pipeline-poster.png',tag:'Sensing system · 2023 · AIAA award',t:'Underground Pipeline Blockage Sensor',short:'Pipeline sensor',role:'Independent project: system design and Python simulation',
+ n:[['35–80 PSI','safe band'],['3','sensor types']],
+ b:['Designed a detector using flow, pressure, and temperature sensors that sends GSM alerts to the water board when flow stops.','Wrote a Python simulation that turns 10-bit readings (0–1023) into pipe pressure and flags anything outside 35–80 PSI.','Compared CPVC and PVC: PVC’s lower heat tolerance makes it likelier to deform and burst.'],
+ f:[['img/pipeline-poster.png','Project poster']]},
+{id:'glass',c:'#FFA94D',cd:'#B45309',img:'img/conveyor.jpg',tag:'Process engineering · May – Aug 2026',t:'Glass Half Full: Glass Recovery Redesign',short:'Glass recovery',role:'Process Engineer Intern, recycling facility, New Orleans',
+ n:[['88–92%','more yield from rejected glass'],['~$170K','added profit a year'],['<20 days','payback']],
+ b:['Found that labels were keeping glass out of recovery; proposed a hot-water cullet washer and dryer to strip them before optical sorting.','Built an ROI model comparing two washers (QX-4T vs. QX-8T) on capital and operating cost.','Diagnosed and fixed an optical sorter error on the glass-to-sand line.'],
+ f:[['img/conveyor.jpg','The processing line']],note:'Figures are projections from my ROI model, not measured results.'},
+{id:'bio',c:'#F06595',cd:'#C2255C',img:'img/presenting.jpg',tag:'Human performance · Jul 2024 – present',t:'Achilles Injury Biomechanics',short:'Biomechanics',role:'Undergraduate Research Assistant, Human Movement and Dynamics Lab, LSU',
+ n:[['~3,060 N','peak landing, injured'],['~2,070 N','uninjured average'],['0.57 vs 0.55','RSI']],
+ b:['Tested 2 injured and 7 uninjured LSU gymnasts on Hawkin force plates and 1080 Motion, 12 trials each.','Helped build and run the standardized testing procedures.','Injured athletes pushed off with less force, landed harder, and rebounded fast without landing control.'],
+ f:[['img/presenting.jpg','Presenting at LSU'],['img/poster.jpg','Force results and landing metrics']]},
+{id:'play',c:'#51CF66',cd:'#237032',img:'img/playground.png',tag:'Design for safety · BE 1252',t:'“The Swamp Stop” Playground',short:'Playground',role:'Team design project, 4 students, ages 2–5',
+ n:[['972 ft²','main structure'],['20–30','children at once'],['7% under','$50K budget']],
+ b:['Designed to ASTM, CPSC, and ADA guidelines: railing height, spacing, handrail diameter, and use zones.','Engineered wood fiber surfacing; railed platforms capped at 4 ft; wheelchair paths onto the main structure.','The full design came to $112K, so we phased it: Phase 1 lands at about $46.3K.'],
+ f:[['img/playground.png','Main structure'],['img/playground-plan.png','Site plan with use zones (ft)']]},
+{id:'share',c:'#D08C60',cd:'#A0522D',img:null,tag:'Sensor development · Aug 2026 – present',t:'Low-Cost Environmental Sensor',short:'SHaRE sensor',role:'Undergraduate Research Assistant, Soil Hydrology and Remote Sensing Lab, LSU',
+ n:[['24','stations in LaCADIAN'],['$100s','per commercial sensor']],
+ b:['Selected components, built the parts list, and wired the prototypes.','Testing them side by side with the lab’s commercial sensors to check accuracy.','Ran wet chemistry soil tests for the lab.'],f:[]}
+];
+
+const $=id=>document.getElementById(id);
+const panel=$('panel'),pin=$('pin'),hint=$('hint');
+let openId=null,dismissed=null;
+function openP(p){
+  openId=p.id;
+  panel.style.setProperty('--c',p.c);panel.style.setProperty('--cd',p.cd);
+  pin.innerHTML='<button class="x" id="px" type="button" aria-label="Close project">✕</button><div class="tag">'+p.tag+'</div><h2>'+p.t+'</h2><p class="role">'+p.role+'</p>'+
+   '<div class="nums">'+p.n.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div>'+
+   '<ul>'+p.b.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(p.note?'<p class="note">'+p.note+'</p>':'')+
+   p.f.map(x=>'<figure><img src="'+x[0]+'" alt="'+x[1]+'" loading="lazy"><figcaption>'+x[1]+'</figcaption></figure>').join('');
+  panel.classList.add('open');pin.scrollTop=0;
+  $('px').onclick=()=>{closeP();dismissed=p.id};
+}
+function closeP(){panel.classList.remove('open');openId=null}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openId){dismissed=openId;closeP()}});
+
+$('chips').innerHTML=P.map((p,i)=>'<button type="button" style="--c:'+p.c+'" data-i="'+i+'">'+p.short+'</button>').join('');
+
+let gl=true;try{const t=document.createElement('canvas');gl=!!(window.WebGLRenderingContext&&(t.getContext('webgl')||t.getContext('experimental-webgl')))}catch(e){gl=false}
+if(!gl||!window.THREE){$('fallback').style.display='grid'}else{
+
+const canvas=$('c');
+const R=new THREE.WebGLRenderer({canvas,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene();S.background=new THREE.Color('#0A1428');S.fog=new THREE.Fog('#0A1428',60,150);
+const cam=new THREE.PerspectiveCamera(50,1,0.1,400);
+S.add(new THREE.HemisphereLight('#9FB8E8','#0B1B3A',0.75));
+const sun=new THREE.DirectionalLight('#ffffff',0.8);sun.position.set(30,50,20);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-70,right:70,top:70,bottom:-70,far:160});S.add(sun);
+
+const ground=new THREE.Mesh(new THREE.CircleGeometry(110,64),new THREE.MeshStandardMaterial({color:'#13264A',roughness:1}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;S.add(ground);
+const grid=new THREE.GridHelper(220,44,'#24406E','#1A3058');grid.position.y=0.01;S.add(grid);
+const track=new THREE.Mesh(new THREE.RingGeometry(26,30,96),new THREE.MeshStandardMaterial({color:'#1E3560'}));
+track.rotation.x=-Math.PI/2;track.position.y=0.02;S.add(track);
+
+function label(text,col,w=512,h=128,fs=54){
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');
+  x.fillStyle='#0B1B3A';x.fillRect(0,0,w,h);x.fillStyle=col;x.fillRect(0,h-10,w,10);
+  x.fillStyle='#fff';x.font='700 '+fs+'px "Space Grotesk", sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(text,w/2,h/2-4);
+  const t=new THREE.CanvasTexture(cv);t.anisotropy=4;return t;
+}
+const loader=new THREE.TextureLoader();
+const pads=[];const RAD=44;
+P.forEach((p,i)=>{
+  const a=i/P.length*Math.PI*2+Math.PI/8,x=Math.cos(a)*RAD,z=Math.sin(a)*RAD;
+  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=-a-Math.PI/2;
+  const pad=new THREE.Mesh(new THREE.CylinderGeometry(6,6,0.3,48),new THREE.MeshStandardMaterial({color:p.c,emissive:p.c,emissiveIntensity:0.35}));
+  pad.position.y=0.15;pad.receiveShadow=true;g.add(pad);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(6.6,7.1,48),new THREE.MeshBasicMaterial({color:p.c,transparent:true,opacity:0.7,side:THREE.DoubleSide}));
+  ring.rotation.x=-Math.PI/2;ring.position.y=0.05;g.add(ring);
+  const frame=new THREE.Mesh(new THREE.BoxGeometry(10.6,7.4,0.4),new THREE.MeshStandardMaterial({color:'#0B1B3A'}));
+  frame.position.set(0,8.2,-7.5);frame.castShadow=true;g.add(frame);
+  const imgMat=new THREE.MeshBasicMaterial({color:'#ffffff'});
+  if(p.img){loader.load(p.img,t=>{t.anisotropy=4;imgMat.map=t;imgMat.needsUpdate=true})}else{imgMat.map=label('Field test',p.c);}
+  const img=new THREE.Mesh(new THREE.PlaneGeometry(10,6.8),imgMat);img.position.set(0,8.2,-7.28);g.add(img);
+  const tl=new THREE.Mesh(new THREE.PlaneGeometry(10.6,2.65),new THREE.MeshBasicMaterial({map:label(p.short,p.c)}));tl.position.set(0,3.3,-7.28);g.add(tl);
+  [-4.6,4.6].forEach(px=>{const pole=new THREE.Mesh(new THREE.BoxGeometry(0.35,2,0.35),new THREE.MeshStandardMaterial({color:'#24406E'}));pole.position.set(px,1,-7.5);g.add(pole)});
+  S.add(g);pads.push({p,x,z,pad});
+});
+const sign=new THREE.Mesh(new THREE.PlaneGeometry(16,4),new THREE.MeshBasicMaterial({map:label('URWAH ABBAS',  '#FF6B6B',1024,256,120),side:THREE.DoubleSide}));
+sign.position.set(0,6,-14);S.add(sign);
+for(let i=0;i<28;i++){const a=i/28*Math.PI*2,cn=new THREE.Mesh(new THREE.ConeGeometry(0.45,1.2,12),new THREE.MeshStandardMaterial({color:i%2?'#FF922B':'#F1F3F5'}));cn.position.set(Math.cos(a)*31,0.6,Math.sin(a)*31);cn.castShadow=true;S.add(cn)}
+
+// the car: an FSAE open-wheeler
+const car=new THREE.Group();
+const red=new THREE.MeshStandardMaterial({color:'#E03131',roughness:0.45,metalness:0.2}),blk=new THREE.MeshStandardMaterial({color:'#15171C',roughness:0.8});
+const add=(geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;car.add(m);return m};
+add(new THREE.BoxGeometry(1.3,0.55,3.6),red,0,0.6,0);
+add(new THREE.BoxGeometry(0.9,0.4,1.2),red,0,0.55,2.3);
+add(new THREE.BoxGeometry(2.2,0.1,0.5),blk,0,0.35,2.9);
+add(new THREE.BoxGeometry(0.75,0.5,0.9),blk,0,1.0,-0.2);
+add(new THREE.BoxGeometry(2.1,0.12,0.7),blk,0,1.55,-1.9);
+add(new THREE.BoxGeometry(0.12,0.7,0.12),blk,0,1.2,-1.75);
+const hel=add(new THREE.SphereGeometry(0.32,16,12),new THREE.MeshStandardMaterial({color:'#F5F7FB'}),0,1.35,-0.1);
+const wheels=[];[[-1.05,1.3],[1.05,1.3],[-1.05,-1.25],[1.05,-1.25]].forEach(([x,z])=>{
+  const w=new THREE.Group();w.position.set(x,0.42,z);
+  const tire=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.38,20),blk);tire.rotation.z=Math.PI/2;tire.castShadow=true;w.add(tire);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,0.4,12),new THREE.MeshStandardMaterial({color:'#A9B8D3'}));hub.rotation.z=Math.PI/2;w.add(hub);
+  car.add(w);wheels.push(w)});
+S.add(car);
+
+const st={x:0,z:8,h:Math.PI,v:0,steer:0};
+const keys={up:0,down:0,left:0,right:0};
+const km={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
+let started=false;
+function go(){if(!started){started=true;hint.classList.add('gone');$('intro').style.opacity='0';$('intro').style.transition='opacity .6s'}}
+addEventListener('keydown',e=>{const k=km[e.code];if(k){keys[k]=1;go();e.preventDefault()}});
+addEventListener('keyup',e=>{const k=km[e.code];if(k)keys[k]=0});
+document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k;
+  b.addEventListener('pointerdown',e=>{keys[k]=1;go();b.setPointerCapture(e.pointerId)});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=0))});
+function place(x,z,h){st.x=x;st.z=z;st.h=h;st.v=0}
+$('reset').onclick=()=>{place(0,8,Math.PI);dismissed=null;closeP()};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=pads[+b.dataset.i];
+  const a=Math.atan2(d.z,d.x);place(d.x-Math.cos(a)*3,d.z-Math.sin(a)*3,Math.atan2(Math.cos(a),Math.sin(a)));dismissed=null;go();openP(d.p)});
+
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<600?62:50;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+
+const camPos=new THREE.Vector3(0,9,22),look=new THREE.Vector3();let last=performance.now(),tt=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function step(now){
+  const dt=Math.min((now-last)/1000,0.05);last=now;tt+=dt;
+  const acc=keys.up?24:keys.down?-18:0;
+  st.v+=acc*dt;st.v*=keys.up||keys.down?0.985:0.96;st.v=Math.max(-10,Math.min(30,st.v));
+  st.steer+=((keys.left-keys.right)*0.6-st.steer)*Math.min(1,dt*8);
+  st.h+=st.steer*st.v*dt*0.11;
+  st.x+=Math.sin(st.h)*st.v*dt;st.z+=Math.cos(st.h)*st.v*dt;
+  const r=Math.hypot(st.x,st.z);if(r>100){st.x*=100/r;st.z*=100/r;st.v*=0.5}
+  car.position.set(st.x,0,st.z);car.rotation.y=st.h;
+  wheels.forEach((w,i)=>{w.children[0].rotation.x+=st.v*dt/0.42;if(i<2)w.rotation.y=st.steer*0.8});
+  let near=null;pads.forEach(d=>{const dd=Math.hypot(d.x-st.x,d.z-st.z);d.pad.material.emissiveIntensity=0.35+(dd<6?0.4:0)+(still?0:Math.sin(tt*2+d.x)*0.08);if(dd<6)near=d});
+  if(near&&near.p.id!==openId&&near.p.id!==dismissed)openP(near.p);
+  if(!near){if(openId&&started&&Math.abs(st.v)>1&&!panel.matches(':hover'))closeP();dismissed=null}
+  const back=new THREE.Vector3(st.x-Math.sin(st.h)*14,8,st.z-Math.cos(st.h)*14);
+  camPos.lerp(back,still?1:Math.min(1,dt*3));cam.position.copy(camPos);
+  look.set(st.x+Math.sin(st.h)*4,1,st.z+Math.cos(st.h)*4);cam.lookAt(look);
+  R.render(S,cam);requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+}
+}
+</script>
+</body>
+</html>

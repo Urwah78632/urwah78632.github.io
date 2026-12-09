@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urwah Abbas · Portfolio</title>
+<meta name="claude:search" content="An engineering portfolio styled like a streaming service. Visitors pick a profile (Recruiter, Engineer, Racer or Space fan), then browse rows of project tiles with photos and CAD; clicking a tile opens a detail window with results and pictures. Dark background, big hero image, horizontally scrolling rows, links to a 3D drive mode and a contact page.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fun, confident, binge-able: a portfolio you scroll like a watchlist
+   IDEA: a streaming home screen where every project is a title to watch
+   PICTURE: full-bleed hero still from the work, then rows of image tiles
+   COLOUR and TYPE: near-black ground, each profile and project keeps its signal colour; Bebas Neue wordmark + Inter
+   LAYOUT: profile gate, sticky top bar, hero, scrolling rows, detail modal */
+:root{--bg:#121212;--ink:#F2F4F8;--soft:#B3BAC7;--line:#2A2F3A}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.intro{position:fixed;inset:0;z-index:50;background:#0b0b0b;display:grid;place-items:center;cursor:pointer}
+.intro.out{animation:introOut .9s ease forwards}
+.intro .wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
+.intro .nm{display:flex;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(56px,12vw,170px);line-height:1;letter-spacing:.12em;color:#F2F4F8;margin:0}
+.intro .nm span{display:inline-block;opacity:0;filter:blur(8px);animation:soft 1s ease forwards;animation-delay:calc(var(--i)*60ms + .15s)}
+.intro .nm span.sp{width:.3em}
+.intro .ln{height:1px;width:0;background:#F2F4F8;opacity:.6;animation:draw 1.1s ease 1.1s forwards}
+.intro .sub{font:500 clamp(12px,1.4vw,14px) Inter;letter-spacing:.45em;color:#9AA2B1;opacity:0;animation:soft .9s ease 1.6s forwards}
+.intro .skip{position:absolute;top:16px;right:16px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #ffffff30;background:none;color:#9AA2B1;font:500 13px Inter;cursor:pointer}
+@keyframes soft{to{opacity:1;filter:none}}
+@keyframes draw{to{width:min(60vw,520px)}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.07)}}
+</style>
+<section class="intro" id="intro" aria-label="Intro: Urwah Abbas">
+  <div class="wrap"><h1 class="nm" id="nm" aria-label="Urwah Abbas"></h1><div class="ln" aria-hidden="true"></div><div class="sub">ENGINEER · HUMAN FACTORS</div></div>
+  <button class="skip" type="button" id="skip">Skip</button>
+</section>
+
+<style>
+.gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,5vw,52px);padding:24px;transition:opacity .4s}
+.gate.hide{opacity:0;pointer-events:none}
+.gate h1{font-weight:500;font-size:clamp(34px,6vw,64px);letter-spacing:-.01em}
+.profiles{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(16px,3vw,36px)}
+.prof{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--soft);font-size:clamp(15px,1.8vw,19px);width:clamp(120px,15vw,170px)}
+.prof svg{width:100%;aspect-ratio:1;border-radius:10px;border:3px solid transparent;transition:transform .2s,border-color .2s}
+.prof:hover,.prof:focus-visible{color:#fff;outline:none}.prof:hover svg,.prof:focus-visible svg{border-color:#fff;transform:scale(1.04)}
+.gate small{color:#7E8696;font-size:14px}
+</style>
+<section class="gate" id="gate" aria-label="Choose a profile">
+  <h1>Who’s watching?</h1>
+  <div class="profiles" id="profiles"></div>
+  <small>Pick one. You can switch anytime from the top right.</small>
+</section>
+
+<style>
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:clamp(12px,2.5vw,30px);padding:12px max(4vw,16px);background:linear-gradient(#000c,#0000);transition:background .3s;flex-wrap:wrap}
+.top.solid{background:#0b0b0bf2}
+.mark{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.4vw,36px);letter-spacing:.1em;text-decoration:none;color:#F2F4F8;line-height:1}
+.top nav{display:flex;gap:clamp(10px,2vw,24px);flex-wrap:wrap;margin-right:auto}
+.top nav a{text-decoration:none;color:#E4E7ED;font-size:15px;padding:8px 0}.top nav a:hover{color:#fff}
+.me{background:none;border:0;cursor:pointer;padding:0;display:flex;align-items:center;gap:8px;color:var(--soft);font-size:14px}
+.me svg{width:40px;height:40px;border-radius:6px}
+@media(max-width:640px){.top nav a.opt{display:none}}
+</style>
+<header class="top" id="top">
+  <a class="mark" href="#">Urwah Abbas</a>
+  <nav aria-label="Main"><a href="#rows">Projects</a><a href="timeline.html">Timeline</a><a class="opt" href="#skills">Skills</a><a href="drive.html">Drive mode</a><a href="contact.html">Hire me</a></nav>
+  <button class="me" id="me" type="button" aria-label="Switch profile"><span id="meName"></span><span id="meAv"></span></button>
+</header>
+
+<style>
+.hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;padding:120px max(4vw,16px) clamp(48px,8vw,110px);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#121212f0 0%,#121212b0 45%,#12121230 80%),linear-gradient(0deg,#121212 0%,#12121200 35%)}
+.hero .in{max-width:760px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--pc);margin-bottom:12px}
+.kicker i{width:22px;height:4px;border-radius:2px;background:var(--pc)}
+.hero h1{font-size:clamp(46px,7.5vw,92px);font-weight:700;letter-spacing:-.02em}
+.hero p{font-size:clamp(16px,1.9vw,20px);color:#E4E7ED;margin:16px 0 0;max-width:62ch}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.b1,.b2{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:6px;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer}
+.b1{background:#fff;color:#111}.b2{background:#6d6d6eb3;color:#fff}
+.b1:hover{background:#ddd}.b2:hover{background:#6d6d6e80}
+</style>
+<header class="hero" id="hero">
+  <img id="heroImg" src="img/firewall.jpg" alt="">
+  <div class="in">
+    <div class="kicker" id="kick"><i></i><span>Featured</span></div>
+    <h1>Urwah Abbas</h1>
+    <p id="heroTxt">Agricultural and Biological Engineering at LSU. I build and test hardware for the people inside the vehicle: race car cockpits, near-space payloads, and lunar rovers.</p>
+    <div class="acts"><button class="b1" type="button" id="play"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2 L18 10 L4 18 Z" fill="currentColor"/></svg>Watch featured</button><a class="b2" href="https://www.linkedin.com/in/urwah-abbas/"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7h.01"/></svg>LinkedIn</a></div>
+  </div>
+</header>
+
+<style>
+main{position:relative;z-index:1;margin-top:clamp(-70px,-6vw,-30px);padding-bottom:40px}
+.row{padding:0 max(4vw,16px);margin-bottom:clamp(26px,3.5vw,44px)}
+.row h2{font-size:clamp(20px,2.2vw,26px);font-weight:700;margin-bottom:12px}
+.track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:thin}
+.tile{flex:none;width:clamp(230px,24vw,330px);aspect-ratio:16/9;border-radius:8px;overflow:hidden;position:relative;scroll-snap-align:start;border:0;padding:0;cursor:pointer;background:#222;transition:transform .25s}
+.tile:hover,.tile:focus-visible{transform:scale(1.05);z-index:2}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .ov{position:absolute;inset:0;background:linear-gradient(0deg,#000d 0%,#0000 60%);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:12px 14px;text-align:left}
+.tile b{font-size:17px;line-height:1.2}.tile small{font-size:12.5px;color:#D7DBE2}
+.tile .bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffffff33}.tile .bar i{display:block;height:100%;background:var(--c)}
+.tile .edge{position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.tile.txt{background:linear-gradient(135deg,var(--c),#121212 85%)}.tile.txt .ov{background:none;justify-content:center}
+.tile.txt b{font-size:20px}
+.num{flex:none;display:flex;align-items:flex-end;scroll-snap-align:start}
+.num span{font-family:'Bebas Neue';font-size:clamp(120px,13vw,170px);line-height:.8;color:#121212;-webkit-text-stroke:3px #6b7280;margin-right:-18px;z-index:1}
+.num .tile{width:clamp(150px,15vw,200px);aspect-ratio:2/3}
+</style>
+<style>
+.gate:not(.hide) h1{animation:rise .8s ease both}
+.gate:not(.hide) .prof{animation:rise .7s ease both}
+.gate .prof:nth-child(2){animation-delay:.08s}.gate .prof:nth-child(3){animation-delay:.16s}.gate .prof:nth-child(4){animation-delay:.24s}
+.hero img{animation:kb 30s ease-in-out infinite alternate}
+.hero .in>*{animation:rise .9s ease both}.hero .in>*:nth-child(2){animation-delay:.08s}.hero .in>*:nth-child(3){animation-delay:.16s}.hero .in>*:nth-child(4){animation-delay:.24s}
+.tile{transition:transform .3s ease,box-shadow .3s ease}
+.tile:hover,.tile:focus-visible{box-shadow:0 16px 36px -12px #000,0 0 0 1px #ffffff40}
+</style>
+<main id="rows" aria-label="Projects"></main>
+
+<style>
+.skills{padding:0 max(4vw,16px) 30px}.skills h2{font-size:clamp(20px,2.2vw,26px);margin-bottom:12px}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.sk div{background:#1c1f26;border-radius:8px;padding:16px;border-top:4px solid var(--c)}.sk h3{font-size:16px;margin-bottom:6px}.sk p{margin:0;color:var(--soft);font-size:14.5px}
+footer{padding:40px max(4vw,16px) 60px;color:#7E8696;font-size:14px;border-top:1px solid var(--line);margin-top:30px}
+footer div{display:flex;flex-wrap:wrap;gap:10px 26px;margin-bottom:14px}footer a{color:#C9CFD9}
+</style>
+<section class="skills" id="skills" aria-labelledby="skh">
+  <h2 id="skh">Skills and tools</h2>
+  <div class="sk">
+    <div style="--c:#3BC9DB"><h3>CAD and analysis</h3><p>SolidWorks, Siemens NX, Fusion 360, SimScale, JMARS</p></div>
+    <div style="--c:#8BD346"><h3>Programming and electronics</h3><p>Python, MATLAB, Simulink, Arduino, Teensy, Eagle PCB, sensor integration</p></div>
+    <div style="--c:#FF6B6B"><h3>Manufacturing and testing</h3><p>Composite layup, vacuum bagging, 3D printing, vibration testing, force plates, test SOPs</p></div>
+    <div style="--c:#F06595"><h3>Human factors</h3><p>Driver ergonomics, NIOSH Lift Equation, Liberty Mutual MMH, 3DSSPP, Process Simulate Human</p></div>
+    <div style="--c:#FFA94D"><h3>Systems engineering</h3><p>Requirements, interface control, risk analysis, BOMs and procurement, ROI analysis</p></div>
+  </div>
+</section>
+<footer><div><a href="timeline.html">Timeline</a><a href="contact.html">Contact me</a><a href="https://www.linkedin.com/in/urwah-abbas/">LinkedIn</a><span>uabbas3@lsu.edu</span><a href="drive.html">Drive mode</a><a href="classic.html">Classic view</a></div>Urwah Abbas · LSU Agricultural and Biological Engineering, May 2028</footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:30;background:#000b;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:clamp(0px,4vw,48px) 0}
+.modal.open{display:flex}
+.box{width:min(860px,100%);background:#181818;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px #000;position:relative}
+.box .cover{position:relative;aspect-ratio:16/8;background:#222}
+.box .cover img{width:100%;height:100%;object-fit:cover}
+.box .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#181818 0%,#18181800 55%)}
+.box .cover h2{position:absolute;left:clamp(18px,4vw,40px);right:20px;bottom:18px;z-index:1;font-size:clamp(28px,4.5vw,44px)}
+.close{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#181818;color:#fff;font-size:20px;cursor:pointer}
+.body{padding:8px clamp(18px,4vw,40px) 34px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--soft);font-size:14.5px;margin-bottom:14px}
+.meta .tg{color:var(--c);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:10px 26px;margin:8px 0 18px}
+.chips b{display:block;font-size:clamp(24px,3vw,30px);color:var(--c);line-height:1.1}.chips span{font-size:13px;color:var(--soft)}
+.body ul{padding-left:20px;margin:0 0 18px}.body li{margin-bottom:8px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.gal figure{margin:0}.gal img{width:100%;height:200px;object-fit:contain;background:#fff;border-radius:6px}
+.gal figcaption{font-size:13px;color:var(--soft);margin-top:4px}
+.note{font-size:13px;color:var(--soft)}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box" id="box"></div></div>
+
+<script>
+{
+const P={
+tiger:{c:'#FF6B6B',img:'img/firewall.jpg',pos:'center 55%',tag:'Vehicle ergonomics',when:'Aug 2024 – present',t:'TigerRacing Formula SAE Electric',role:'Ergonomics and Composites Lead → VP → President, 43-member team',
+ n:[['54%','less cockpit vibration'],['12%','faster driver reaction'],['37%','less firewall build time']],
+ b:['Built a G-force and vibration test rig, found where the cockpit shook the driver, changed the mounts, and retested.','Measured 6 drivers (66–75 in tall) on an adjustable ergo rig. Preferred seatback averaged 63.6°, leg board 22.7°.','Applied NASA crew-restraint guidance to our harness: lap belt on the pelvis, shoulder belts off the neck, anchors on the frame.','When the vacuum line was cut before a seatback layup, I 3D-printed a seal. It held, and the replacement tubing was never needed.'],
+ f:[['img/seatback-cad.png','CAD: The Seatback'],['img/firewall.jpg','Silver Panel: The Firewall, Installed'],['img/aramid.jpg','Aramid Layup, Ready to Bag']],prog:70},
+hasp:{c:'#8BD346',img:'img/hasp-iso.png',tag:'Near-space payload',when:'Aug 2026 – present',t:'AstroTigers HASP Greenhouse Payload',role:'Project Manager and Bioengineering Lead, 4-person team, NASA HASP 2027',
+ n:[['~36 km','float, 10+ hours'],['5–10 mbar','design pressure'],['−60/+40 °C','thermal range']],
+ b:['Designed the aluminum 6061-T6 enclosure in CAD and sourced the full bill of materials; now building flight hardware.','Testing glass vs. polycarbonate greenhouse windows.','Teensy 4.1 logs temperature, humidity, pressure, gas, and 3-axis acceleration every 30 s, with a Kapton heater and an RS-232 health downlink.','Science test: fly a BME680 below its rated pressure and check it against our own thermistor.','Wrote a $10.7K LaSPACE grant proposal to fund the build (under review).'],
+ f:[['img/hasp-iso.png','Greenhouse and enclosure'],['img/hasp-inside.png','Electronics inside'],['img/hasp-base.png','Electronics base']],prog:35},
+lspace:{c:'#3BC9DB',img:'img/rover.jpg',tag:'Mission design',when:'May – Aug 2026',t:'L’SPACE Team Aquarius',role:'Bioastronautics Lead, human factors and environment, NASA L’SPACE',
+ n:[['16.5 kg','science payload'],['42 W','payload power'],['4','SRR sections I wrote']],
+ b:['Owned human factors and lunar environment requirements for a rover that maps radiation, regolith, and terrain hazards for future Artemis crews at Crater 43, Nobile Region.','Co-designed the rover in CAD with teammates.','Used JMARS surface data for landing site work.','Wrote the Payload, Requirements, Interface Control, and Risk sections of the System Requirements Review.'],
+ f:[['img/rover.jpg','Aquarius rover CAD']]},
+pipe:{c:'#4DABF7',img:'img/pipeline-poster.png',tag:'Sensing system · AIAA award',when:'2023',t:'Underground Pipeline Blockage Sensor',role:'Independent project: system design and Python simulation',
+ n:[['35–80 PSI','safe band'],['3','sensor types']],
+ b:['Designed a detector using flow, pressure, and temperature sensors that sends GSM alerts to the water board when flow stops.','Wrote a Python simulation that turns 10-bit readings (0–1023) into pipe pressure and flags anything outside 35–80 PSI.','Compared CPVC and PVC: PVC’s lower heat tolerance makes it likelier to deform and burst.'],
+ f:[['img/pipeline-poster.png','Project poster']]},
+glass:{c:'#FFA94D',img:'img/conveyor.jpg',pos:'center 60%',tag:'Process engineering',when:'May – Aug 2026',t:'Glass Half Full: Glass Recovery Redesign',role:'Process Engineer Intern, recycling facility, New Orleans',
+ n:[['88–92%','more yield from rejected glass'],['~$170K','added profit a year'],['<20 days','payback']],
+ b:['Found that labels were keeping glass out of recovery; proposed a hot-water cullet washer and dryer to strip them before optical sorting.','Built an ROI model comparing two washers (QX-4T vs. QX-8T) on capital and operating cost.','Diagnosed and fixed an optical sorter error on the glass-to-sand line.'],
+ f:[['img/conveyor.jpg','The processing line']],note:'Figures are projections from my ROI model, not measured results.'},
+bio:{c:'#F06595',img:'img/presenting.jpg',tag:'Human performance',when:'Jul 2024 – present',t:'Achilles Injury Biomechanics',role:'Undergraduate Research Assistant, Human Movement and Dynamics Lab, LSU',
+ n:[['~3,060 N','peak landing, injured'],['~2,070 N','uninjured average'],['0.57 vs 0.55','RSI']],
+ b:['Tested 2 injured and 7 uninjured LSU gymnasts on Hawkin force plates and 1080 Motion, 12 trials each.','Helped build and run the standardized testing procedures.','Injured athletes pushed off with less force, landed harder, and rebounded fast without landing control.'],
+ f:[['img/presenting.jpg','Presenting at LSU'],['img/poster.jpg','Force results and landing metrics']],prog:60},
+play:{c:'#51CF66',img:'img/playground.png',tag:'Design for safety',when:'BE 1252',t:'“The Swamp Stop” Playground',role:'Team design project, 4 students, ages 2–5',
+ n:[['972 ft²','main structure'],['20–30','children at once'],['7% under','$50K budget']],
+ b:['Designed to ASTM, CPSC, and ADA guidelines: railing height, spacing, handrail diameter, and use zones.','Engineered wood fiber surfacing; railed platforms capped at 4 ft; wheelchair paths onto the main structure.','The full design came to $112K, so we phased it: Phase 1 lands at about $46.3K.'],
+ f:[['img/playground.png','Main structure'],['img/playground-plan.png','Site plan with use zones (ft)']]},
+share:{c:'#D08C60',img:null,tag:'Sensor development',when:'Aug 2026 – present',t:'Low-Cost Environmental Sensor',role:'Undergraduate Research Assistant, Soil Hydrology and Remote Sensing Lab, LSU',
+ n:[['24','stations in LaCADIAN'],['$100s','per commercial sensor']],
+ b:['Selected components, built the parts list, and wired the prototypes.','Testing them side by side with the lab’s commercial sensors to check accuracy.','Ran wet chemistry soil tests for the lab.'],f:[],prog:25}
+};
+const PROF={
+recruiter:{name:'Recruiter',c:'#3BC9DB',hero:'tiger',txt:'Agricultural and Biological Engineering at LSU, May 2028. I build and test hardware for the people inside the vehicle. Start with the top picks below.',
+ rows:[['Top picks for recruiters',['tiger','hasp','glass','bio','lspace','pipe','play','share'],'top'],['Continue watching: in progress now',['hasp','tiger','bio','share'],'prog'],['Hands-on builds',['tiger','hasp','pipe','share']]]},
+engineer:{name:'Engineer',c:'#A9B1BD',hero:'hasp',txt:'Enclosures, sensors, thermal limits, data logging, and the trade-offs between them. Here’s the hardware.',
+ rows:[['Top 5 builds',['hasp','tiger','pipe','share','lspace'],'top'],['Sensors and data',['pipe','share','hasp','bio']],['Design to a standard',['play','tiger','glass']]]},
+racer:{name:'Racer',c:'#FF6B6B',hero:'tiger',txt:'President of TigerRacing, a 43-person Formula SAE Electric team. Cockpit vibration down 54%, driver reaction up 12%.',
+ rows:[['Trending on the team',['tiger','bio','glass','play'],'top'],['Continue watching',['tiger'],'prog'],['More engineering',['hasp','lspace','pipe','share']]]},
+space:{name:'Space fan',c:'#FFA94D',hero:'lspace',txt:'Bioastronautics, life support, and human factors for crews. From a near-space greenhouse payload to a lunar rover.',
+ rows:[['Top picks for space fans',['lspace','hasp','bio','tiger'],'top'],['Continue watching',['hasp','bio'],'prog'],['Also on Earth',['pipe','glass','play','share']]]}
+};
+function av(c,k){
+  const ex={recruiter:'<rect x="30" y="66" width="40" height="8" rx="4" fill="#0006"/>',engineer:'<path d="M26 26 h48 v10 h-48z" fill="#0005"/>',racer:'<path d="M18 40 q32 -30 64 0 v10 h-64z" fill="#0004"/>',space:'<circle cx="50" cy="48" r="34" fill="none" stroke="#fff8" stroke-width="5"/>'}[k];
+  return '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="'+c+'"/><circle cx="20" cy="20" r="40" fill="#ffffff22"/>'+ex+'<circle cx="36" cy="46" r="7" fill="#111"/><circle cx="64" cy="46" r="7" fill="#111"/><circle cx="38" cy="44" r="2.2" fill="#fff"/><circle cx="66" cy="44" r="2.2" fill="#fff"/><path d="M34 64 q16 12 32 0" stroke="#111" stroke-width="5" fill="none" stroke-linecap="round"/></svg>';
+}
+const $=id=>document.getElementById(id);
+
+const NAME='URWAH ABBAS',lc=['#FF6B6B','#FFA94D','#8BD346','#3BC9DB','#F06595'];
+$('nm').innerHTML=[...NAME].map((ch,i)=>ch===' '?'<span class="sp" aria-hidden="true"></span>':'<span aria-hidden="true" style="--i:'+i+'">'+ch+'</span>').join('');
+const intro=$('intro');let introDone=false;
+function endIntro(){if(introDone)return;introDone=true;intro.classList.add('out');setTimeout(()=>{intro.remove();const f=document.querySelector('.prof');if(f&&!$('gate').classList.contains('hide'))f.focus({preventScroll:true})},700)}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seen=false;try{seen=sessionStorage.getItem('ua-intro')==='1';sessionStorage.setItem('ua-intro','1')}catch(e){}
+if(reduce||seen){intro.remove();introDone=true}else{setTimeout(endIntro,3300);intro.addEventListener('click',endIntro);addEventListener('keydown',e=>{if(!introDone&&(e.key==='Enter'||e.key===' '||e.key==='Escape'))endIntro()})}
+$('profiles').innerHTML=Object.entries(PROF).map(([k,p])=>'<button class="prof" type="button" data-k="'+k+'" style="--pc2:'+p.c+'">'+av(p.c,k)+'<span>'+p.name+'</span></button>').join('');
+function tile(id,mode,i){
+  const p=P[id],bar=mode==='prog'&&p.prog?'<div class="bar"><i style="width:'+p.prog+'%"></i></div>':'';
+  const inner=p.img?'<img src="'+p.img+'" alt="" loading="lazy" style="object-position:'+(p.pos||'center')+'">':'';
+  const t='<button class="tile'+(p.img?'':' txt')+'" type="button" data-id="'+id+'" style="--c:'+p.c+'" aria-label="Open '+p.t+'">'+inner+'<span class="edge"></span><span class="ov"><b>'+p.t+'</b><small>'+p.tag+' · '+p.when+'</small></span>'+bar+'</button>';
+  return mode==='top'&&i<5?'<div class="num"><span aria-hidden="true">'+(i+1)+'</span>'+t+'</div>':t;
+}
+let cur='recruiter';
+function load(k){
+  cur=k;const pr=PROF[k],h=P[pr.hero];
+  $('meName').textContent=pr.name;$('meAv').innerHTML=av(pr.c,k);
+  $('heroImg').src=h.img;$('heroImg').style.objectPosition=h.pos||'center';
+  $('hero').style.setProperty('--pc',pr.c);$('kick').querySelector('span').textContent='Featured for '+pr.name.toLowerCase()+'s: '+h.t;
+  $('heroTxt').textContent=pr.txt;$('play').dataset.id=pr.hero;
+  $('rows').innerHTML=pr.rows.map(r=>'<section class="row"><h2>'+r[0]+'</h2><div class="track">'+r[1].map((id,i)=>tile(id,r[2],i)).join('')+'</div></section>').join('');
+  try{localStorage.setItem('ua-prof',k)}catch(e){}
+}
+function pick(k){load(k);$('gate').classList.add('hide');scrollTo(0,0);setTimeout(()=>$('play').focus({preventScroll:true}),300)}
+$('profiles').addEventListener('click',e=>{const b=e.target.closest('.prof');if(b)pick(b.dataset.k)});
+$('me').addEventListener('click',()=>{$('gate').classList.remove('hide');$('profiles').querySelector('.prof').focus()});
+let last=null;
+function openP(id){
+  const p=P[id];last=document.activeElement;const m=$('modal');
+  $('box').style.setProperty('--c',p.c);
+  $('box').innerHTML='<button class="close" type="button" id="cx" aria-label="Close">✕</button><div class="cover">'+(p.img?'<img src="'+p.img+'" alt="" style="object-position:'+(p.pos||'center')+'">':'<div style="position:absolute;inset:0;background:linear-gradient(135deg,'+p.c+',#181818)"></div>')+'<h2 id="mt">'+p.t+'</h2></div>'+
+   '<div class="body"><div class="meta"><span class="tg">'+p.tag+'</span><span>'+p.when+'</span><span>'+p.role+'</span></div>'+
+   '<div class="chips">'+p.n.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div>'+
+   '<ul>'+p.b.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(p.note?'<p class="note">'+p.note+'</p>':'')+
+   (p.f.length?'<div class="gal">'+p.f.map(x=>'<figure><img src="'+x[0]+'" alt="'+x[1]+'" loading="lazy"><figcaption>'+x[1]+'</figcaption></figure>').join('')+'</div>':'')+'</div>';
+  m.classList.add('open');document.body.style.overflow='hidden';$('cx').focus();$('cx').onclick=closeP;
+}
+function closeP(){$('modal').classList.remove('open');document.body.style.overflow='';if(last)last.focus()}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeP()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal').classList.contains('open'))closeP()});
+$('rows').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)openP(t.dataset.id)});
+$('play').addEventListener('click',()=>openP($('play').dataset.id));
+addEventListener('scroll',()=>$('top').classList.toggle('solid',scrollY>40),{passive:true});
+let saved=null;try{saved=localStorage.getItem('ua-prof')}catch(e){}
+load(saved&&PROF[saved]?saved:'recruiter');
+}
+</script>
+</body>
+</html>
